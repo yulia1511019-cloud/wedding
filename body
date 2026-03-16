@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Весілля Андрія та Юлії</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+background:#f5faf7;
+color:#355e45;
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{
+font-family:'Playfair Display';
+font-size:60px;
+margin-bottom:10px;
+}
+
+h2{
+font-family:'Playfair Display';
+}
+
+.section{
+padding:80px 20px;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.hero{
+
+height:100vh;
+
+background:
+linear-gradient(rgba(255,255,255,0.5),rgba(255,255,255,0.5)),
+url("photo1.jpg");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+}
+
+.date{
+
+font-size:28px;
+margin-top:20px;
+
+}
+
+.timer{
+
+font-size:32px;
+margin-top:20px;
+
+}
+
+.button{
+
+background:#9fc6a7;
+border:none;
+color:white;
+padding:15px 30px;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+margin:10px;
+
+}
+
+.button:hover{
+
+background:#7ea989;
+
+}
+
+.gallery{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+max-width:800px;
+margin:auto;
+
+}
+
+.gallery img{
+
+width:100%;
+border-radius:15px;
+
+}
+
+.notice{
+
+background:#eef7f0;
+padding:30px;
+max-width:600px;
+margin:auto;
+border-radius:20px;
+
+}
+
+.timeline{
+
+max-width:600px;
+margin:auto;
+text-align:left;
+
+}
+
+.timeline div{
+
+background:white;
+margin:10px 0;
+padding:15px;
+border-radius:10px;
+
+}
+
+.rsvp{
+
+background:white;
+max-width:500px;
+margin:auto;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+
+}
+
+input,textarea{
+
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #dce9e0;
+
+}
+
+.footer{
+
+background:#e8f2ec;
+padding:40px;
+
+}
+
+/* квіти */
+
+.flower{
+
+position:fixed;
+top:-50px;
+font-size:22px;
+animation:fall linear infinite;
+pointer-events:none;
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-50px);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<section class="hero">
+
+<h1>Андрій & Юлія</h1>
+
+<div class="date">
+07 серпня • 11:00
+</div>
+
+<div class="timer" id="timer"></div>
+
+<a href="https://maps.google.com/?q=ГРК Любокрай">
+
+<button class="button">
+📍 Геолокація
+</button>
+
+</a>
+
+</section>
+
+
+
+<section class="section">
+
+<h2>Наша історія</h2>
+
+<div class="gallery">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+
+</div>
+
+</section>
+
+
+
+<section class="section">
+
+<div class="notice">
+
+<h2>Замість букетів</h2>
+
+<p>
+
+Будемо вдячні якщо замість квітів  
+ви принесете пляшечку алкоголю 🍷
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<section class="section">
+
+<h2>Дрес-код</h2>
+
+<p>
+
+Світлі пастельні відтінки 🌿
+
+</p>
+
+</section>
+
+
+
+<section class="section">
+
+<h2>План дня</h2>
+
+<div class="timeline">
+
+<div>
+11:00 — церемонія
+</div>
+
+<div>
+13:00 — фотосесія
+</div>
+
+<div>
+15:00 — банкет
+</div>
+
+<div>
+18:00 — торт
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="section">
+
+<div class="rsvp">
+
+<h2>Підтвердження присутності</h2>
+
+<p>Чи будете на весіллі?</p>
+
+<button class="button" onclick="showForm()">
+Так
+</button>
+
+<button class="button">
+Ні
+</button>
+
+<div id="form" style="display:none;">
+
+<input placeholder="Ваше ім'я">
+
+<input placeholder="З ким прийдете">
+
+<textarea placeholder="Можете написати ім'я людини"></textarea>
+
+<button class="button">
+Надіслати
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="footer">
+
+<h2>Контакти</h2>
+
+<p>Андрій</p>
+<p>Юлія</p>
+
+</section>
+
+
+
+<script>
+
+/* таймер */
+
+var date=new Date("Aug 7 2026 11:00").getTime();
+
+setInterval(function(){
+
+var now=new Date().getTime();
+
+var dist=date-now;
+
+var days=Math.floor(dist/(1000*60*60*24));
+
+document.getElementById("timer").innerHTML=
+days+" днів до весілля";
+
+},1000);
+
+
+/* форма */
+
+function showForm(){
+
+document.getElementById("form").style.display="block";
+
+}
+
+
+/* анімація блоків */
+
+let sections=document.querySelectorAll(".section");
+
+window.
